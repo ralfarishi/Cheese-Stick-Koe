@@ -1,11 +1,14 @@
 {
 	"name": "Cheese Stick Koe",
-	"short_name": "Cheese Stick",
+	"short_name": "Cheese Stick Koe",
+	"description": "Cheese stick keju Edam asli, bolu panggang, dan camilan rumahan halal dari Bekasi.",
+	"start_url": "/",
 	"icons": [
 		{ "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
 		{ "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
 	],
-	"theme_color": "#ffffff",
-	"background_color": "#ffffff",
-	"display": "standalone"
+	"theme_color": "#641d12",
+	"background_color": "#fcf9f5",
+	"display": "standalone",
+	"lang": "id"
 }
