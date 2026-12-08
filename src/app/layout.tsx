@@ -6,6 +6,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 import { SITE_CONFIG } from "@/config/site";
+import { MENU_DATA } from "@/data/menu";
 import { AppProviders } from "./providers";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -31,17 +32,22 @@ export const metadata: Metadata = {
 	metadataBase: new URL(SITE_CONFIG.url),
 	title: SITE_CONFIG.title,
 	description: SITE_CONFIG.description,
-	keywords: [
-		"cheese stick bekasi",
-		"cheese stick keju edam",
-		"toko kue rumahan bekasi",
-		"bolu panggang bekasi",
-		"brownies bekasi",
-		"camilan halal bekasi",
-		"es yakult buah",
-	],
 	alternates: {
 		canonical: "/",
+	},
+	verification: {
+		google: "360FDiR0zhyPPXOk7FvBgWTzXFN4MuPRMSZuv_h7y0A",
+	},
+	robots: {
+		index: true,
+		follow: true,
+		googleBot: {
+			index: true,
+			follow: true,
+			"max-image-preview": "large",
+			"max-snippet": -1,
+			"max-video-preview": -1,
+		},
 	},
 	manifest: "/site.webmanifest",
 	icons: {
@@ -64,7 +70,7 @@ export const metadata: Metadata = {
 				url: "/img/galleries/cheese_stick_3.jpeg",
 				width: 1200,
 				height: 1600,
-				alt: "Cheese stick keju Edam dalam mangkuk, toples, dan kantong buatan Cheese Stick Koe",
+				alt: "Cheese stick keju Edam dalam mangkuk, toples, dan kantong buatan Cheese Stick Koe Bekasi",
 			},
 		],
 	},
@@ -88,39 +94,83 @@ export const viewport: Viewport = {
 
 const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('theme');var d=s==='dark'||(s!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}else{document.documentElement.classList.remove('dark');document.documentElement.style.colorScheme='light';}}catch(e){}})();`;
 
-const BAKERY_JSON_LD = JSON.stringify({
+const ALL_PRODUCTS = [...MENU_DATA.popular, ...MENU_DATA.cakes, ...MENU_DATA.snacks];
+
+const STRUCTURED_DATA_JSON_LD = JSON.stringify({
 	"@context": "https://schema.org",
-	"@type": "Bakery",
-	name: SITE_CONFIG.name,
-	url: SITE_CONFIG.url,
-	image: `${SITE_CONFIG.url}/img/galleries/cheese_stick_3.jpeg`,
-	description: SITE_CONFIG.description,
-	telephone: "+62-811-973-173",
-	priceRange: "Rp4.500 - Rp170.000",
-	servesCuisine: ["Camilan Keju", "Kue Rumahan", "Roti dan Bolu"],
-	address: {
-		"@type": "PostalAddress",
-		addressLocality: "Bekasi",
-		addressRegion: "Jawa Barat",
-		addressCountry: "ID",
-	},
-	openingHoursSpecification: [
+	"@graph": [
 		{
-			"@type": "OpeningHoursSpecification",
-			dayOfWeek: [
-				"Monday",
-				"Tuesday",
-				"Wednesday",
-				"Thursday",
-				"Friday",
-				"Saturday",
-				"Sunday",
+			"@type": "WebSite",
+			"@id": `${SITE_CONFIG.url}/#website`,
+			url: SITE_CONFIG.url,
+			name: SITE_CONFIG.name,
+			description: SITE_CONFIG.description,
+			inLanguage: "id-ID",
+		},
+		{
+			"@type": "Bakery",
+			"@id": `${SITE_CONFIG.url}/#bakery`,
+			name: SITE_CONFIG.name,
+			url: SITE_CONFIG.url,
+			image: `${SITE_CONFIG.url}/img/galleries/cheese_stick_3.jpeg`,
+			logo: `${SITE_CONFIG.url}/android-chrome-512x512.png`,
+			description: SITE_CONFIG.description,
+			telephone: "+62-811-973-173",
+			priceRange: "Rp4.500 - Rp170.000",
+			servesCuisine: ["Cheese Stick Keju Edam", "Kue Rumahan", "Bolu Panggang", "Brownies"],
+			address: {
+				"@type": "PostalAddress",
+				addressLocality: "Bekasi",
+				addressRegion: "Jawa Barat",
+				addressCountry: "ID",
+			},
+			areaServed: [
+				{ "@type": "City", name: "Kota Bekasi" },
+				{ "@type": "AdministrativeArea", name: "Kabupaten Bekasi" },
+				{ "@type": "City", name: "Jakarta Timur" },
+				{ "@type": "AdministrativeArea", name: "Jabodetabek" },
 			],
-			opens: "08:00",
-			closes: "22:00",
+			openingHoursSpecification: [
+				{
+					"@type": "OpeningHoursSpecification",
+					dayOfWeek: [
+						"Monday",
+						"Tuesday",
+						"Wednesday",
+						"Thursday",
+						"Friday",
+						"Saturday",
+						"Sunday",
+					],
+					opens: "08:00",
+					closes: "22:00",
+				},
+			],
+			sameAs: [SITE_CONFIG.socials.instagram.href, SITE_CONFIG.socials.tiktok.href],
+			hasOfferCatalog: {
+				"@type": "OfferCatalog",
+				name: "Daftar Menu Cheese Stick Koe",
+				itemListElement: ALL_PRODUCTS.map((product) => ({
+					"@type": "Offer",
+					priceCurrency: "IDR",
+					price: product.price,
+					availability: "https://schema.org/InStock",
+					url: `${SITE_CONFIG.url}/#menu`,
+					itemOffered: {
+						"@type": "Product",
+						sku: product.id,
+						name: product.name,
+						description: product.description,
+						image: `${SITE_CONFIG.url}/img/menu/${product.image}`,
+						brand: {
+							"@type": "Brand",
+							name: SITE_CONFIG.name,
+						},
+					},
+				})),
+			},
 		},
 	],
-	sameAs: [SITE_CONFIG.socials.instagram.href, SITE_CONFIG.socials.tiktok.href],
 }).replace(/</g, "\\u003c");
 
 const RootLayout = ({ children }: { children: ReactNode }) => {
@@ -134,11 +184,11 @@ const RootLayout = ({ children }: { children: ReactNode }) => {
 				<script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
 				<script
 					type="application/ld+json"
-					dangerouslySetInnerHTML={{ __html: BAKERY_JSON_LD }}
+					dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA_JSON_LD }}
 				/>
 			</head>
 			<body className="antialiased">
-				<Script id="google-tag-manager" strategy="afterInteractive">
+				<Script id="google-tag-manager" strategy="lazyOnload">
 					{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${SITE_CONFIG.gtmId}');`}
 				</Script>
 				<noscript>
@@ -159,7 +209,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => {
 				</a>
 
 				<AppProviders>{children}</AppProviders>
-				<Analytics />
+				{process.env.VERCEL ? <Analytics /> : null}
 			</body>
 		</html>
 	);

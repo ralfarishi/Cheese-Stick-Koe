@@ -1,9 +1,9 @@
 export const SITE_CONFIG = {
 	name: "Cheese Stick Koe",
 	url: "https://www.cheesestick-koe.my.id",
-	title: "Cheese Stick Koe — Camilan Keju Edam dan Kue Rumahan Bekasi",
+	title: "Cheese Stick Koe — Jual Cheese Stick Keju Edam dan Kue Rumahan Bekasi",
 	description:
-		"Pesan cheese stick keju Edam asli, bolu, brownies, dan Es Yakult buatan rumahan di Bekasi. Sudah bersertifikat halal dan selalu baru setiap hari.",
+		"Jual cheese stick (stik keju) keju Edam asli, bolu panggang, brownies, dan Es Yakult halal resmi di Bekasi. Kemasan kantong dan toples, pesan lewat WhatsApp.",
 	gtmId: "GTM-PH7SMQLB23",
 	location: "Bekasi, Jawa Barat, Indonesia",
 	openingHours: "08.00 sampai 22.00 WIB",
