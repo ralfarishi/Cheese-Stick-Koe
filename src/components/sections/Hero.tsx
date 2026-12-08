@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { Award, ChevronDown, Clock, MapPin } from "lucide-react";
-import { motion } from "framer-motion";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/config/site";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { Button } from "@/components/ui/Button";
@@ -27,12 +26,7 @@ export const Hero = () => {
 
 			<div className="container-custom relative z-10">
 				<div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
-					<motion.div
-						initial={{ opacity: 0, y: 14 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-						className="space-y-7 text-center lg:col-span-6 lg:text-left"
-					>
+					<div className="space-y-7 text-center lg:col-span-6 lg:text-left">
 						<div className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-primary-foreground shadow-xs">
 							<Award className="h-4 w-4 shrink-0" aria-hidden="true" />
 							<span className="text-sm font-semibold">
@@ -84,16 +78,10 @@ export const Hero = () => {
 								<span>Kirim dari Bekasi</span>
 							</span>
 						</div>
-					</motion.div>
+					</div>
 
-					<motion.div
-						initial={{ opacity: 0, scale: 0.96 }}
-						animate={{ opacity: 1, scale: 1 }}
-						transition={{ duration: 0.5, delay: 0.08, ease: [0.23, 1, 0.32, 1] }}
-						className="relative mx-auto w-full max-w-lg lg:col-span-6 lg:max-w-none"
-					>
+					<div className="relative mx-auto w-full max-w-lg lg:col-span-6 lg:max-w-none">
 						<div className="relative mx-auto max-w-[460px] pb-6 sm:px-4">
-							{/* Main Studio Product Showcase */}
 							<div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-surface-20 bg-surface-10 shadow-xl">
 								<Image
 									src="/img/galleries/cheese_stick_3.jpeg"
@@ -102,10 +90,10 @@ export const Hero = () => {
 									sizes="(min-width: 1024px) 460px, 90vw"
 									className="object-cover"
 									priority
+									fetchPriority="high"
 								/>
 							</div>
 
-							{/* Top-right Trust Badge */}
 							<div className="absolute top-4 right-4 z-10 rounded-2xl border border-surface-20 bg-surface-10/96 px-4 py-2.5 shadow-md backdrop-blur-xs sm:right-0">
 								<p className="text-xs font-bold text-primary">100% keju Edam</p>
 								<p className="text-xs font-medium text-muted-foreground">
@@ -113,7 +101,6 @@ export const Hero = () => {
 								</p>
 							</div>
 
-							{/* Bottom-left Layered Bakery Card */}
 							<div className="absolute bottom-0 left-3 z-10 flex items-center gap-3 rounded-2xl border border-surface-20 bg-surface-10 p-2.5 pr-4 shadow-lg ring-4 ring-surface sm:left-0">
 								<div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-surface">
 									<Image
@@ -134,7 +121,7 @@ export const Hero = () => {
 								</div>
 							</div>
 						</div>
-					</motion.div>
+					</div>
 				</div>
 			</div>
 		</section>

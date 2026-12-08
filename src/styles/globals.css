@@ -185,10 +185,6 @@
 		background-color: hsla(var(--background) / 0.88);
 		backdrop-filter: blur(16px);
 	}
-
-	[data-lenis-prevent] {
-		overscroll-behavior: contain;
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {

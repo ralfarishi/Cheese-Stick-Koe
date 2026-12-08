@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
 import { TESTIMONIALS, TESTIMONIAL_STATS } from "@/data/testimonials";
 import { TestiItem } from "./TestiItem";
 import { Button } from "@/components/ui/Button";
@@ -26,6 +25,8 @@ export const Testimonials = () => {
 		goToSlide((currentIndex - 1 + TESTIMONIALS.length) % TESTIMONIALS.length, -1);
 	};
 
+	const activeTestimonial = TESTIMONIALS[currentIndex];
+
 	return (
 		<section id="testimonials" className="relative overflow-hidden bg-surface py-20 lg:py-28">
 			<div className="container-custom relative z-10">
@@ -43,30 +44,18 @@ export const Testimonials = () => {
 				</div>
 
 				<div className="mx-auto max-w-3xl">
-					<div className="relative">
-						<AnimatePresence mode="wait" custom={direction}>
-							<motion.div
-								key={TESTIMONIALS[currentIndex].id}
-								custom={direction}
-								initial={{ opacity: 0, x: direction * 20 }}
-								animate={{
-									opacity: 1,
-									x: 0,
-									transition: { duration: 0.22, ease: [0.23, 1, 0.32, 1] },
-								}}
-								exit={{
-									opacity: 0,
-									x: direction * -16,
-									transition: { duration: 0.14, ease: "easeOut" },
-								}}
-							>
-								<TestiItem
-									testimonial={TESTIMONIALS[currentIndex]}
-									slideNumber={currentIndex + 1}
-									totalSlides={TESTIMONIALS.length}
-								/>
-							</motion.div>
-						</AnimatePresence>
+					<div
+						key={activeTestimonial.id}
+						className={cn(
+							"animate-in fade-in-0 duration-200",
+							direction === 1 ? "slide-in-from-right-4" : "slide-in-from-left-4"
+						)}
+					>
+						<TestiItem
+							testimonial={activeTestimonial}
+							slideNumber={currentIndex + 1}
+							totalSlides={TESTIMONIALS.length}
+						/>
 					</div>
 
 					<div className="mt-8 flex items-center justify-center gap-4 sm:gap-6">

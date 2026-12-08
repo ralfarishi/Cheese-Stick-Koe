@@ -48,13 +48,18 @@ const nextConfig: NextConfig = {
 	poweredByHeader: false,
 	agentRules: false,
 
+	images: {
+		formats: ["image/avif", "image/webp"],
+	},
+
 	compiler: {
 		removeConsole: !isDev,
 	},
 
 	experimental: {
 		agentUpgrade: false,
-		optimizePackageImports: ["lucide-react", "framer-motion"],
+		inlineCss: true,
+		optimizePackageImports: ["lucide-react"],
 	},
 
 	headers: async () => [

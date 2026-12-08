@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 import { useState, type KeyboardEvent } from "react";
 import { Cake, Cookie, TrendingUp } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
 import { MENU_DATA, MENU_TABS, type MenuTabId } from "@/data/menu";
 import { MenuItem } from "./MenuItem";
 import type { LightboxSlide } from "@/components/ui/ImageLightbox";
@@ -81,37 +80,31 @@ export const Menu = () => {
 					})}
 				</div>
 
-				<div
-					id={`menu-panel-${activeTab}`}
-					role="tabpanel"
-					aria-labelledby={`menu-tab-${activeTab}`}
-				>
-					<AnimatePresence mode="wait">
-						<motion.div
-							key={activeTab}
-							initial={{ opacity: 0, y: 10 }}
-							animate={{
-								opacity: 1,
-								y: 0,
-								transition: { duration: 0.22, ease: [0.23, 1, 0.32, 1] },
-							}}
-							exit={{
-								opacity: 0,
-								y: -6,
-								transition: { duration: 0.14, ease: "easeOut" },
-							}}
-							className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+				{MENU_TABS.map((tab) => {
+					const isActive = activeTab === tab.id;
+					return (
+						<div
+							key={tab.id}
+							id={`menu-panel-${tab.id}`}
+							role="tabpanel"
+							aria-labelledby={`menu-tab-${tab.id}`}
+							hidden={!isActive}
 						>
-							{MENU_DATA[activeTab].map((product) => (
-								<MenuItem
-									key={product.id}
-									product={product}
-									onPreview={(src, alt) => setPreviewSlide({ src, alt })}
-								/>
-							))}
-						</motion.div>
-					</AnimatePresence>
-				</div>
+							<div
+								key={`${tab.id}-${isActive ? "visible" : "hidden"}`}
+								className="grid gap-6 animate-in fade-in-0 duration-200 sm:grid-cols-2 lg:grid-cols-3"
+							>
+								{MENU_DATA[tab.id].map((product) => (
+									<MenuItem
+										key={product.id}
+										product={product}
+										onPreview={(src, alt) => setPreviewSlide({ src, alt })}
+									/>
+								))}
+							</div>
+						</div>
+					);
+				})}
 			</div>
 
 			<ImageLightbox slide={previewSlide} onClose={() => setPreviewSlide(null)} />

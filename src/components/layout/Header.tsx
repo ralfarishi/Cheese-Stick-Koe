@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Check, Menu, Moon, ShoppingBag, Sun, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
 import { SITE_CONFIG } from "@/config/site";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { useScrollLock } from "@/hooks/useScrollLock";
@@ -110,7 +109,7 @@ export const Header = () => {
 				<div
 					ref={mobileMenuRef}
 					className={cn(
-						"pointer-events-auto mx-auto border-surface-20 transition-[background-color,border-color,box-shadow,border-radius,margin-top,max-width] duration-250 ease-[var(--ease-out-strong)]",
+						"pointer-events-auto mx-auto border-surface-20 transition-[background-color,border-color,box-shadow,border-radius,margin-top,max-width] duration-200 ease-[var(--ease-out-strong)]",
 						isMobileMenuOpen
 							? "mt-3 w-[94%] max-w-[600px] rounded-3xl border bg-surface-10/96 shadow-xl backdrop-blur-md"
 							: isScrolled
@@ -160,17 +159,15 @@ export const Header = () => {
 										)}
 									>
 										{item.label}
-										{isActive && (
-											<motion.span
-												layoutId="desktopActiveNav"
-												className="absolute bottom-0.5 left-1/2 h-1 w-6 -translate-x-1/2 rounded-full bg-primary"
-												transition={{
-													type: "spring",
-													duration: 0.35,
-													bounce: 0.15,
-												}}
-											/>
-										)}
+										<span
+											aria-hidden="true"
+											className={cn(
+												"absolute bottom-0.5 left-1/2 h-1 w-6 -translate-x-1/2 rounded-full bg-primary transition-[transform,opacity] duration-200 ease-[var(--ease-out-strong)]",
+												isActive
+													? "scale-x-100 opacity-100"
+													: "scale-x-0 opacity-0"
+											)}
+										/>
 									</Link>
 								);
 							})}
@@ -249,78 +246,58 @@ export const Header = () => {
 						</div>
 					</div>
 
-					<AnimatePresence>
-						{isMobileMenuOpen && (
-							<motion.div
-								id="mobile-nav-panel"
-								role="dialog"
-								aria-label="Menu navigasi mobile"
-								initial={{ opacity: 0, scale: 0.98, y: -6 }}
-								animate={{
-									opacity: 1,
-									scale: 1,
-									y: 0,
-									transition: { duration: 0.2, ease: [0.23, 1, 0.32, 1] },
-								}}
-								exit={{
-									opacity: 0,
-									scale: 0.98,
-									y: -4,
-									transition: { duration: 0.14, ease: "easeOut" },
-								}}
-								className="origin-top border-t border-surface-20 lg:hidden"
-							>
-								<nav aria-label="Navigasi mobile" className="flex flex-col gap-1.5 p-5">
-									{NAV_ITEMS.map((item) => {
-										const isActive = activeSection === item.id;
-										return (
-											<Link
-												key={item.id}
-												href={item.href}
-												aria-current={isActive ? "location" : undefined}
-												onClick={(e) => handleNavigate(e, item.id, item.href)}
-												className={cn(
-													"flex items-center justify-between rounded-2xl px-5 py-3.5 text-base font-bold transition-colors duration-150 ease-[var(--ease-out-strong)]",
-													isActive
-														? "bg-primary text-primary-foreground shadow-sm"
-														: "text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-surface"
-												)}
-											>
-												<span>{item.label}</span>
-												{isActive && <Check className="h-4 w-4" aria-hidden="true" />}
-											</Link>
-										);
-									})}
-									<div className="pt-2">
-										<Button asChild size="lg" className="w-full gap-2.5 rounded-2xl">
-											<a
-												href="#menu"
-												onClick={(e) => handleNavigate(e, "menu", "#menu")}
-											>
-												<ShoppingBag className="h-5 w-5" />
-												<span>Pesan sekarang</span>
-											</a>
-										</Button>
-									</div>
-								</nav>
-							</motion.div>
-						)}
-					</AnimatePresence>
+					{isMobileMenuOpen && (
+						<div
+							id="mobile-nav-panel"
+							role="dialog"
+							aria-label="Menu navigasi mobile"
+							className="origin-top border-t border-surface-20 animate-in fade-in-0 zoom-in-95 duration-200 lg:hidden"
+						>
+							<nav aria-label="Navigasi mobile" className="flex flex-col gap-1.5 p-5">
+								{NAV_ITEMS.map((item) => {
+									const isActive = activeSection === item.id;
+									return (
+										<Link
+											key={item.id}
+											href={item.href}
+											aria-current={isActive ? "location" : undefined}
+											onClick={(e) => handleNavigate(e, item.id, item.href)}
+											className={cn(
+												"flex items-center justify-between rounded-2xl px-5 py-3.5 text-base font-bold transition-colors duration-150 ease-[var(--ease-out-strong)]",
+												isActive
+													? "bg-primary text-primary-foreground shadow-sm"
+													: "text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-surface"
+											)}
+										>
+											<span>{item.label}</span>
+											{isActive && <Check className="h-4 w-4" aria-hidden="true" />}
+										</Link>
+									);
+								})}
+								<div className="pt-2">
+									<Button asChild size="lg" className="w-full gap-2.5 rounded-2xl">
+										<a
+											href="#menu"
+											onClick={(e) => handleNavigate(e, "menu", "#menu")}
+										>
+											<ShoppingBag className="h-5 w-5" />
+											<span>Pesan sekarang</span>
+										</a>
+									</Button>
+								</div>
+							</nav>
+						</div>
+					)}
 				</div>
 			</header>
 
-			<AnimatePresence>
-				{isMobileMenuOpen && (
-					<motion.div
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1, transition: { duration: 0.2 } }}
-						exit={{ opacity: 0, transition: { duration: 0.14 } }}
-						className="fixed inset-0 z-40 bg-black/45 lg:hidden"
-						onClick={closeMobileMenu}
-						aria-hidden="true"
-					/>
-				)}
-			</AnimatePresence>
+			{isMobileMenuOpen && (
+				<div
+					className="fixed inset-0 z-40 bg-black/45 animate-in fade-in-0 duration-150 lg:hidden"
+					onClick={closeMobileMenu}
+					aria-hidden="true"
+				/>
+			)}
 		</>
 	);
 };

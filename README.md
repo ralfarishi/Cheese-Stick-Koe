@@ -7,7 +7,7 @@ Official product catalog and WhatsApp ordering website for **Cheese Stick Koe**,
 - **Framework:** Next.js 16.5 LTS (App Router, React Server Components, `next/font`, Turbopack)
 - **UI & Language:** React 19.3, TypeScript 5.9
 - **Styling:** Tailwind CSS v4 with custom WCAG 2.1 AA-verified light and dark color tokens
-- **Motion & Interaction:** Framer Motion, Lenis smooth scrolling (with full `prefers-reduced-motion` support), and Yet Another React Lightbox
+- **Motion & Interaction:** GPU-composited CSS transitions (`tw-animate-css` with full `prefers-reduced-motion` support) and lazy-loaded Yet Another React Lightbox
 
 ## Prerequisites
 
