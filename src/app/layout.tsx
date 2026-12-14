@@ -68,7 +68,7 @@ export const metadata: Metadata = {
 		images: [
 			{
 				url: "/img/galleries/cheese_stick_3.jpeg",
-				width: 1200,
+				width: 1280,
 				height: 1600,
 				alt: "Cheese stick keju Edam dalam mangkuk, toples, dan kantong buatan Cheese Stick Koe Bekasi",
 			},
@@ -88,7 +88,7 @@ export const viewport: Viewport = {
 	maximumScale: 5,
 	themeColor: [
 		{ media: "(prefers-color-scheme: light)", color: "#fcf9f5" },
-		{ media: "(prefers-color-scheme: dark)", color: "#15100e" },
+		{ media: "(prefers-color-scheme: dark)", color: "#211b17" },
 	],
 };
 
@@ -116,8 +116,14 @@ const STRUCTURED_DATA_JSON_LD = JSON.stringify({
 			logo: `${SITE_CONFIG.url}/android-chrome-512x512.png`,
 			description: SITE_CONFIG.description,
 			telephone: "+62-811-973-173",
-			priceRange: "Rp4.500 - Rp170.000",
-			servesCuisine: ["Cheese Stick Keju Edam", "Kue Rumahan", "Bolu Panggang", "Brownies"],
+			priceRange: "Rp4.500 - Rp185.000",
+			servesCuisine: [
+				"Cheese Stick Keju Edam",
+				"Kue Rumahan",
+				"Bolu Panggang",
+				"Bolu Batik Premium",
+				"Brownies",
+			],
 			address: {
 				"@type": "PostalAddress",
 				addressLocality: "Bekasi",
@@ -188,18 +194,17 @@ const RootLayout = ({ children }: { children: ReactNode }) => {
 				/>
 			</head>
 			<body className="antialiased">
-				<Script id="google-tag-manager" strategy="lazyOnload">
-					{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${SITE_CONFIG.gtmId}');`}
-				</Script>
-				<noscript>
-					<iframe
-						src={`https://www.googletagmanager.com/ns.html?id=${SITE_CONFIG.gtmId}`}
-						height="0"
-						width="0"
-						title="Google Tag Manager"
-						style={{ display: "none", visibility: "hidden" }}
-					/>
-				</noscript>
+				{process.env.VERCEL && SITE_CONFIG.gaMeasurementId ? (
+					<>
+						<Script
+							src={`https://www.googletagmanager.com/gtag/js?id=${SITE_CONFIG.gaMeasurementId}`}
+							strategy="lazyOnload"
+						/>
+						<Script id="google-analytics" strategy="lazyOnload">
+							{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE_CONFIG.gaMeasurementId}');`}
+						</Script>
+					</>
+				) : null}
 
 				<a
 					href="#main"

@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
 	title: "Cheese Stick Koe — Jual Cheese Stick Keju Edam dan Kue Rumahan Bekasi",
 	description:
 		"Jual cheese stick (stik keju) keju Edam asli, bolu panggang, brownies, dan Es Yakult halal resmi di Bekasi. Kemasan kantong dan toples, pesan lewat WhatsApp.",
-	gtmId: "GTM-PH7SMQLB23",
+	gaMeasurementId: "G-PH7SMQLB23",
 	location: "Bekasi, Jawa Barat, Indonesia",
 	openingHours: "08.00 sampai 22.00 WIB",
 	openingDays: "Setiap hari",
