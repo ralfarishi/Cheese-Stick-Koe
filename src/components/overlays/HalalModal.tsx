@@ -37,7 +37,7 @@ export const HalalModal = () => {
 	return (
 		<div className="fixed inset-0 z-[9980] flex items-center justify-center p-4">
 			<div
-				className="fixed inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in-0 duration-200"
+				className="fixed inset-0 bg-[#1b1411]/60 backdrop-blur-sm animate-in fade-in-0 duration-200"
 				onClick={closeModal}
 				aria-hidden="true"
 			/>

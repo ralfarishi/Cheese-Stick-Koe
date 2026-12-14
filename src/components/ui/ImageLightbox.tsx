@@ -19,6 +19,9 @@ export const ImageLightbox = ({ slide, onClose }: ImageLightboxProps) => {
 			open={slide !== null}
 			close={onClose}
 			slides={slide ? [slide] : []}
+			styles={{
+				container: { backgroundColor: "rgba(27, 20, 17, 0.92)" },
+			}}
 			render={{
 				buttonPrev: () => null,
 				buttonNext: () => null,

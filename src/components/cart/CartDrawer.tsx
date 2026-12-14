@@ -84,7 +84,7 @@ export const CartDrawer = () => {
 		<div className="fixed inset-0 z-[9998]">
 			<div
 				onClick={closeDrawer}
-				className="fixed inset-0 bg-black/55 backdrop-blur-xs animate-in fade-in-0 duration-200"
+				className="fixed inset-0 bg-[#1b1411]/55 backdrop-blur-xs animate-in fade-in-0 duration-200"
 				aria-hidden="true"
 			/>
 

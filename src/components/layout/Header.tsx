@@ -293,7 +293,7 @@ export const Header = () => {
 
 			{isMobileMenuOpen && (
 				<div
-					className="fixed inset-0 z-40 bg-black/45 animate-in fade-in-0 duration-150 lg:hidden"
+					className="fixed inset-0 z-40 bg-[#1b1411]/45 animate-in fade-in-0 duration-150 lg:hidden"
 					onClick={closeMobileMenu}
 					aria-hidden="true"
 				/>

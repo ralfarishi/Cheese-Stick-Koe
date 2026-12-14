@@ -47,7 +47,7 @@ export const VariantModal = ({
 		<div className="fixed inset-0 z-[9990] flex items-center justify-center p-4">
 			<div
 				onClick={onClose}
-				className="fixed inset-0 bg-black/55 backdrop-blur-xs animate-in fade-in-0 duration-200"
+				className="fixed inset-0 bg-[#1b1411]/55 backdrop-blur-xs animate-in fade-in-0 duration-200"
 				aria-hidden="true"
 			/>
 			<div

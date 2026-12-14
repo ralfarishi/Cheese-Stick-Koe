@@ -89,7 +89,7 @@ export const MenuItem = ({ product, onPreview }: MenuItemProps) => {
 						</span>
 					)}
 
-					<span className="absolute top-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-surface-20 bg-surface-10/95 text-primary shadow-xs transition-transform duration-150 ease-[var(--ease-out-strong)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-105">
+					<span className="absolute top-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-surface-20 bg-surface-10/95 text-primary shadow-xs [@media(hover:hover)_and_(pointer:fine)]:hidden">
 						<Eye className="h-4 w-4" aria-hidden="true" />
 					</span>
 				</button>

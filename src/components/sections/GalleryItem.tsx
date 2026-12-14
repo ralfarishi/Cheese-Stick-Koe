@@ -57,7 +57,7 @@ export const GalleryItem = ({
 					{GALLERY_CATEGORY_LABELS[category]}
 				</span>
 
-				<div className="absolute inset-0 flex flex-col items-center justify-center bg-black/55 p-4 text-center text-white opacity-0 transition-opacity duration-200 ease-[var(--ease-out-strong)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100 group-focus-visible:opacity-100">
+				<div className="absolute inset-0 flex flex-col items-center justify-center bg-[#1b1411]/55 p-4 text-center text-white opacity-0 transition-opacity duration-200 ease-[var(--ease-out-strong)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100 group-focus-visible:opacity-100">
 					<ZoomIn className="mb-2 h-8 w-8" aria-hidden="true" />
 					<p className="font-sans text-sm font-bold leading-snug">{name}</p>
 				</div>

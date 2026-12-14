@@ -45,35 +45,35 @@
 }
 
 .dark {
-	/* Roasted Cocoa Dark Palette — WCAG 2.1 AA/AAA Verified */
-	--background: 16 18% 7%;
-	--foreground: 32 36% 96%;
-	--muted-foreground: 26 18% 73%;
+	/* Warm Roasted Espresso Dark Palette — WebAIM WCAG 2.1 AA/AAA Verified */
+	--background: 20 18% 11%;
+	--foreground: 34 32% 94%;
+	--muted-foreground: 28 18% 74%;
 
-	/* Brand Primary (#f1784b -> 5.95:1 on card #29201e; 7.10:1 with #1a120f) */
-	--primary: 18 86% 62%;
-	--primary-foreground: 16 25% 8%;
-	--primary-hover: 18 90% 67%;
+	/* Brand Primary (#f18855 -> 5.44:1 on card #352c27; 6.46:1 with #2a1e18) */
+	--primary: 20 84% 64%;
+	--primary-foreground: 18 28% 13%;
+	--primary-hover: 20 88% 69%;
 
-	/* Layered Surfaces */
-	--surface: 16 16% 10%;
-	--surface-rgb: 30, 23, 21;
-	--surface-foreground: 32 36% 96%;
-	--surface-10: 16 15% 14%;
-	--surface-20: 16 13% 24%;
-	--surface-30: 16 12% 33%;
-	--surface-40: 20 12% 48%;
-	--surface-50: 26 18% 73%;
+	/* Layered Surfaces (Elevated warm espresso — no solid black) */
+	--surface: 20 17% 14%;
+	--surface-rgb: 42, 34, 30;
+	--surface-foreground: 34 32% 94%;
+	--surface-10: 20 16% 18%;
+	--surface-20: 22 14% 27%;
+	--surface-30: 22 13% 36%;
+	--surface-40: 24 12% 50%;
+	--surface-50: 28 18% 74%;
 
 	/* Semantic Status Colors (High-contrast foreground pairs in dark mode) */
-	--success: 154 58% 52%;
-	--success-foreground: 158 45% 8%;
-	--warning: 39 88% 60%;
-	--warning-foreground: 28 45% 8%;
-	--danger: 0 84% 69%;
-	--danger-foreground: 0 45% 9%;
-	--info: 212 85% 68%;
-	--info-foreground: 215 45% 9%;
+	--success: 154 54% 54%;
+	--success-foreground: 158 38% 12%;
+	--warning: 39 86% 62%;
+	--warning-foreground: 28 38% 12%;
+	--danger: 0 82% 70%;
+	--danger-foreground: 0 38% 13%;
+	--info: 212 82% 70%;
+	--info-foreground: 215 38% 13%;
 }
 
 @theme inline {
