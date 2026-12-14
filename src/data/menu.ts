@@ -97,6 +97,14 @@ export const MENU_DATA: Record<MenuTabId, readonly MenuProduct[]> = {
 	],
 	cakes: [
 		{
+			id: "bolu-batik-premium",
+			image: "bolu_batik_premium.webp",
+			name: "Bolu Batik Premium 20×20 cm",
+			description: "Bolu lapis lembut bermotif batik lukis tangan, ukuran loyang 20×20 sentimeter.",
+			price: 185000,
+			badge: "Premium",
+		},
+		{
 			id: "bolu-marmer",
 			image: "bolu_marmer.webp",
 			name: "Bolu Marmer",
@@ -168,14 +176,14 @@ export const MENU_DATA: Record<MenuTabId, readonly MenuProduct[]> = {
 		},
 		{
 			id: "brownies-cokelat",
-			image: "brownies_coklat.png",
+			image: "brownies_coklat.webp",
 			name: "Brownies Cokelat",
 			description: "Brownies cokelat pekat bertekstur lembut untuk teman minum teh atau kopi.",
 			price: 60000,
 		},
 		{
 			id: "brownies-keju",
-			image: "brownies_keju.png",
+			image: "brownies_keju.webp",
 			name: "Brownies Keju",
 			description: "Perpaduan manisnya brownies cokelat dengan lapisan keju gurih di atasnya.",
 			price: 60000,
